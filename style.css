@@ -1,0 +1,575 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    line-height: 1.6;
+    overflow: hidden;
+    height: 100vh;
+    padding: 10px;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 800px; /* 增加最大宽度以容纳商店 */
+    margin: 0 auto;
+    background: rgba(30, 30, 46, 0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 头部样式 */
+.header {
+    background: linear-gradient(90deg, #0f3460 0%, #1a3a6c 100%);
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-size: 1.3rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.floor-indicator {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* 主内容区域 */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 商店面板 */
+.shop-panel {
+    width: 150px;
+    background: rgba(15, 52, 96, 0.3);
+    padding: 10px;
+    border-right: 1px solid rgba(233, 69, 96, 0.2);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.shop-panel h3 {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #e94560;
+}
+
+.shop-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.shop-btn {
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.shop-btn:active {
+    transform: scale(0.95);
+}
+
+.shop-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.attack-btn {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+    color: white;
+}
+
+.defense-btn {
+    background: linear-gradient(135deg, #4ECDC4 0%, #6AECDF 100%);
+    color: white;
+}
+
+.health-btn {
+    background: linear-gradient(135deg, #FF9F43 0%, #FFB76B 100%);
+    color: white;
+}
+
+.shop-icon {
+    font-size: 1.2rem;
+}
+
+.shop-info {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* 游戏区域 */
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 地图容器 */
+.map-container {
+    width: 100%;
+    max-width: 350px;
+    max-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a2e;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #0f3460;
+    touch-action: none;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* 控制区域 */
+.controls-area {
+    padding: 10px 15px;
+    background: rgba(15, 52, 96, 0.2);
+    border-top: 1px solid rgba(233, 69, 96, 0.2);
+    flex-shrink: 0;
+}
+
+/* 状态面板 */
+.stats-panel {
+    margin-bottom: 15px;
+    background: rgba(15, 52, 96, 0.3);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.stat-row:last-child {
+    margin-bottom: 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #a0a0c0;
+    margin-bottom: 3px;
+}
+
+.stat-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 3px;
+}
+
+.stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e94560 0%, #ff6b8a 100%);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* 控制按钮区域 */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 方向键 */
+.dpad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dpad-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.dpad-row:last-child {
+    margin-bottom: 0;
+}
+
+.dpad-btn {
+    width: 50px;
+    height: 50px;
+    margin: 0 5px;
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s ease;
+}
+
+.dpad-btn:active {
+    background: linear-gradient(135deg, #e94560 0%, #c1354a 100%);
+    transform: scale(0.9);
+}
+
+/* 动作按钮 */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    max-width: 120px;
+}
+
+.action-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn.danger {
+    background: linear-gradient(135deg, #e94560 0%, #c1354a 100%);
+    color: white;
+}
+
+.action-btn.secondary {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    color: white;
+}
+
+/* 消息框 */
+.message-box {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #e94560;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 0 15px 10px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    max-height: 70px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    border: 2px solid #e94560;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close:hover,
+.close:focus {
+    color: #e94560;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.help-section {
+    margin-bottom: 15px;
+}
+
+.help-section h3 {
+    color: #e94560;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.help-section p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.help-section ul {
+    margin-left: 20px;
+    font-size: 0.9rem;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.color-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    margin-right: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.color-box.player {
+    background: #00FF00;
+}
+
+.color-box.wall {
+    background: #6c757d;
+}
+
+.color-box.door {
+    background: #8B4513;
+}
+
+.color-box.key {
+    background: #FFD700;
+}
+
+.color-box.potion {
+    background: #DC143C;
+}
+
+.color-box.attack {
+    background: #FF4500;
+}
+
+.color-box.defense {
+    background: #1E90FF;
+}
+
+.color-box.monster {
+    background: #8B0000;
+}
+
+/* 响应式设计 */
+@media (max-height: 700px) {
+    .game-area {
+        padding: 5px;
+    }
+    
+    .map-container {
+        max-width: 300px;
+        max-height: 300px;
+    }
+    
+    .controls-area {
+        padding: 8px 10px;
+    }
+    
+    .stats-panel {
+        margin-bottom: 10px;
+        padding: 8px;
+    }
+    
+    .stat-row {
+        margin-bottom: 6px;
+    }
+    
+    .dpad-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .action-btn {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+    
+    .message-box {
+        margin: 0 10px 8px;
+        padding: 8px;
+        max-height: 60px;
+        font-size: 0.75rem;
+    }
+    
+    .shop-panel {
+        width: 130px;
+        padding: 8px;
+    }
+    
+    .shop-btn {
+        padding: 6px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .header h1 {
+        font-size: 1.1rem;
+    }
+    
+    .floor-indicator {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+    
+    .map-container {
+        max-width: 280px;
+        max-height: 280px;
+    }
+    
+    .stat-label {
+        font-size: 0.7rem;
+    }
+    
+    .stat-value {
+        font-size: 0.8rem;
+    }
+    
+    .dpad-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        margin: 0 3px;
+    }
+    
+    .action-buttons {
+        max-width: 100px;
+    }
+    
+    .action-btn {
+        padding: 7px;
+        font-size: 0.8rem;
+    }
+    
+    .modal-content {
+        padding: 15px;
+    }
+    
+    .help-section h3 {
+        font-size: 1rem;
+    }
+    
+    .help-section p {
+        font-size: 0.85rem;
+    }
+    
+    .legend {
+        grid-template-columns: 1fr;
+    }
+    
+    .shop-panel {
+        width: 110px;
+        padding: 6px;
+    }
+    
+    .shop-panel h3 {
+        font-size: 0.8rem;
+    }
+    
+    .shop-btn {
+        padding: 5px;
+        font-size: 0.7rem;
+    }
+    
+    .shop-icon {
+        font-size: 1rem;
+    }
+}
+
+/* 防止页面滚动 */
+.no-scroll {
+    overflow: hidden;
+}

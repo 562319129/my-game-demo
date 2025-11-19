@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>魔塔冒险</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>魔塔冒险</h1>
+            <div class="floor-indicator">楼层: <span id="floor">1</span>/100</div>
+        </div>
+        
+        <div class="main-content">
+            <!-- 商店区域 -->
+            <div class="shop-panel">
+                <h3>商店 (10金币)</h3>
+                <div class="shop-buttons">
+                    <button id="buyAttack" class="shop-btn attack-btn">
+                        <span class="shop-icon">⚔️</span>
+                        <span>攻击+5</span>
+                    </button>
+                    <button id="buyDefense" class="shop-btn defense-btn">
+                        <span class="shop-icon">🛡️</span>
+                        <span>防御+3</span>
+                    </button>
+                    <button id="buyHealth" class="shop-btn health-btn">
+                        <span class="shop-icon">❤️</span>
+                        <span>恢复50HP</span>
+                    </button>
+                </div>
+                <div class="shop-info">
+                    <p>金币: <span id="shop-gold">0</span></p>
+                </div>
+            </div>
+            
+            <!-- 游戏区域 -->
+            <div class="game-area">
+                <div class="map-container">
+                    <canvas id="gameCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-area">
+            <div class="stats-panel">
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat-label">生命</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="hp-bar"></div>
+                        </div>
+                        <span class="stat-value" id="hp-value">100/100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">攻击</span>
+                        <span class="stat-value" id="attack">10</span>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat-label">防御</span>
+                        <span class="stat-value" id="defense">5</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">金币</span>
+                        <span class="stat-value" id="gold">0</span>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat-label">钥匙</span>
+                        <span class="stat-value" id="keys">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">等级</span>
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="dpad-container">
+                    <div class="dpad-row">
+                        <button id="upBtn" class="dpad-btn">↑</button>
+                    </div>
+                    <div class="dpad-row">
+                        <button id="leftBtn" class="dpad-btn">←</button>
+                        <button id="downBtn" class="dpad-btn">↓</button>
+                        <button id="rightBtn" class="dpad-btn">→</button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="interactBtn" class="action-btn">交互</button>
+                    <button id="restartBtn" class="action-btn danger">重开</button>
+                    <button id="helpBtn" class="action-btn secondary">帮助</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="message-box" id="messageBox">
+            <p>欢迎来到魔塔！点击地图移动或使用方向键。</p>
+        </div>
+    </div>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>游戏帮助</h2>
+            <div class="help-section">
+                <h3>操作方式</h3>
+                <p>点击地图上的任意位置，角色会自动移动到该位置（如果可达）。</p>
+                <p>也可以使用方向键控制角色移动。</p>
+            </div>
+            <div class="help-section">
+                <h3>游戏目标</h3>
+                <p>击败怪物，收集钥匙和宝物，找到通往下一层的门。</p>
+            </div>
+            <div class="help-section">
+                <h3>商店系统</h3>
+                <p>使用金币在商店购买属性提升：</p>
+                <ul>
+                    <li>攻击+5 (10金币)</li>
+                    <li>防御+3 (10金币)</li>
+                    <li>恢复50HP (10金币)</li>
+                </ul>
+            </div>
+            <div class="help-section">
+                <h3>地图元素</h3>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="color-box player"></div>
+                        <span>玩家</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box wall"></div>
+                        <span>墙壁</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box door"></div>
+                        <span>门</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box key"></div>
+                        <span>钥匙</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box potion"></div>
+                        <span>血瓶</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box attack"></div>
+                        <span>攻击宝石</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box defense"></div>
+                        <span>防御宝石</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box monster"></div>
+                        <span>怪物</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
